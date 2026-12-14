@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <title>Data Kirish (One-Way)</title>
+</head>
+<body>
+  <h2>Demografiya / Data yuborish</h2>
+  <form id="f">
+    <input type="text" id="payload" placeholder="Ma'lumot (data) kiriting..." required />
+    <button type="submit">Yuborish</button>
+  </form>
+  <pre id="out"></pre>
+
+  <script>
+    document.getElementById("f").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const val = document.getElementById("payload").value;
+      const res = await fetch("/api/ingest", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ data: val })
+      });
+      document.getElementById("out").textContent = await res.text();
+    });
+  </script>
+</body>
+</html>
